@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Grocery Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a class="brand" href="#">
+            <span class="brand-icon">🛒</span>
+            <span>
+                <strong>Smart<br>Grocery</strong>
+                <small>Eat Smart • Live Healthy</small>
+            </span>
+        </a>
+
+        <nav class="nav">
+            <a class="nav-item active" href="#dashboard">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a class="nav-item" href="#inventory">
+                <span>＋</span> Add Grocery
+            </a>
+
+            <a class="nav-item" href="#history">
+                <span>◴</span> Stock & History
+            </a>
+
+            <a class="nav-item" href="#nutrition">
+                <span>✦</span> Nutrition Bot
+            </a>
+
+            <a class="nav-item" href="#history">
+                <span>◴</span> History
+            </a>
+
+            <a class="nav-item" href="#settings">
+                <span>⚙</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-promo">
+            <div class="promo-leaf">🌱</div>
+            <h3>Healthy Choices<br>Happier You!</h3>
+            <div class="promo-vegetables">🥬 🧅 🥕 🍅 🫑</div>
+        </div>
+
+        <div class="sidebar-footer">
+            <span>✦</span> Powered by Gemini
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main" id="dashboard">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="user-actions">
+
+                <button class="notification" aria-label="Notifications">
+                    ♧<i></i>
+                </button>
+
+                <div class="avatar">R</div>
+                <strong>Rani</strong>
+                <span class="chevron">⌄</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+
+            <div class="welcome-copy">
+
+                <div class="leaf-mark">🌱</div>
+
+                <div>
+                    <h1>Welcome to Smart Grocery!</h1>
+
+                    <p>
+                        Manage your groceries, track consumption and get nutritional info with Gemini AI.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="basket-art" aria-hidden="true">
+                🥬 🥒 🫑 🍅 🥦
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Statistics -->
+        <section class="stats">
+
+            <article class="stat stat-green">
+                <div class="stat-icon">🛒</div>
+                <div>
+                    <p>Total Items</p>
+                    <strong id="totalItems">0</strong>
+                </div>
+            </article>
+
+            <article class="stat stat-blue">
+                <div class="stat-icon">📦</div>
+                <div>
+                    <p>Available Stock</p>
+                    <strong id="totalStock">0 kg · 0 L</strong>
+                </div>
+            </article>
+
+            <article class="stat stat-orange">
+                <div class="stat-icon">⚠</div>
+                <div>
+                    <p>Low Stock</p>
+                    <strong id="lowStockCount">0</strong>
+                </div>
+            </article>
+
+            <article class="stat stat-pink">
+                <div class="stat-icon">✕</div>
+                <div>
+                    <p>Out of Stock</p>
+                    <strong id="outStockCount">0</strong>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- Grocery Inventory -->
+        <section class="primary-grid">
+
+            <article class="card inventory" id="inventory">
+
+                <div class="card-heading">
+
+                    <div class="heading-title">
+                        <span class="heading-icon green">▤</span>
+                        <h2>Grocery Inventory</h2>
+                    </div>
+
+                    <button class="primary-button">
+                        ＋ Add Grocery
+                    </button>
+
+                </div>
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Quantity</th>
+                                <th>Unit</th>
+                                <th>Purchase Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-bottom">
+                    <span>Grocery inventory</span>
+                    <a href="#inventory">View all inventory →</a>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Secondary Sections -->
+        <section class="secondary-grid">
+
+
+            <!-- Nutrition Bot -->
+            <article class="card nutrition" id="nutrition">
+
+                <div class="card-heading">
+
+                    <div class="heading-title">
+                        <span class="heading-icon purple">✦</span>
+                        <h2>Gemini AI Nutrition Bot</h2>
+                    </div>
+
+                    <span class="gemini-label">
+                        ✦ POWERED BY GEMINI
+                    </span>
+
+                </div>
+
+                <p class="subtext">
+                    Enter any grocery item to get nutrition facts, benefits and storage tips.
+                </p>
+
+                <div class="nutrition-body">
+
+                    <div class="nutrition-controls">
+
+                        <label for="vegetable">
+                            Enter Grocery Item
+                        </label>
+
+                        <input
+                            type="text"
+                            id="vegetable"
+                            placeholder="e.g. Tomato, Apple, Milk..."
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="button"
+                            class="primary-button nutrition-button"
+                        >
+                            ✦ Get Nutrition Info
+                        </button>
+
+                    </div>
+
+                    <div class="tomato-art">🥗</div>
+
+                    <div
+                        class="nutrition-facts"
+                        id="nutritionAnswer"
+                        aria-live="polite"
+                    >
+                        Enter a grocery item above and click Get Nutrition Info.
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Recent Alerts -->
+            <article class="card alerts">
+
+                <div class="card-heading">
+
+                    <div class="heading-title">
+                        <span class="heading-icon orange">♟</span>
+                        <h2>Recent Alerts</h2>
+                    </div>
+
+                    <a class="view-link" href="#history">
+                        View All →
+                    </a>
+
+                </div>
+
+                <div class="alert-list">
+                    <p>No alerts right now.</p>
+                </div>
+
+            </article>
+
+
+            <!-- Stock and Consumption History -->
+            <article class="card stock-history" id="history">
+
+                <div class="card-heading">
+
+                    <div class="heading-title">
+                        <span class="heading-icon green">◴</span>
+                        <h2>Stock & Consumption History</h2>
+                    </div>
+
+                    <span class="live-label">
+                        <i></i> Live stock balance
+                    </span>
+
+                </div>
+
+
+                <div class="stock-summary">
+
+                    <div class="stock-total">
+                        <span>Available grocery stock</span>
+                        <strong id="historyTotalKg">0 kg</strong>
+                        <small id="historyTotalLitres">0 L available</small>
+                    </div>
+
+                    <div class="stock-total consumed-total">
+                        <span>Consumed today</span>
+                        <strong id="todayConsumed">0</strong>
+                        <small>Recorded for today</small>
+                    </div>
+
+                    <div class="stock-total">
+                        <span>Total consumed</span>
+                        <strong id="allConsumed">0</strong>
+                        <small>Across all recorded days</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Consumption Form -->
+                <div class="record-panel">
+
+                    <div>
+                        <h3>Record today's usage</h3>
+
+                        <p>
+                            Enter the amount used. Available stock will be reduced automatically.
+                        </p>
+                    </div>
+
+                    <form id="consumptionForm" class="consumption-form">
+
+                        <label>
+                            Grocery
+                            <select id="consumeItem" required></select>
+                        </label>
+
+                        <label>
+                            Consumed quantity
+                            <input
+                                id="consumeQuantity"
+                                type="number"
+                                min="0.001"
+                                step="0.001"
+                                placeholder="e.g. 500"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            Unit
+                            <select id="consumeUnit">
+                                <option value="g">g</option>
+                                <option value="kg">kg</option>
+                                <option value="ml">ml</option>
+                                <option value="L">L</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Date
+                            <input id="consumeDate" type="date" required>
+                        </label>
+
+                        <button class="primary-button" type="submit">
+                            − Deduct Stock
+                        </button>
+
+                    </form>
+
+                    <p class="form-note">
+                        Stock cannot go below zero.
+                    </p>
+
+                </div>
+
+
+                <!-- Consumption History -->
+                <div class="history-heading">
+                    <h3>Consumption history</h3>
+                    <span>Latest records first</span>
+                </div>
+
+                <div class="table-scroll">
+
+                    <table class="history-table">
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Grocery</th>
+                                <th>Consumed</th>
+                                <th>Stock remaining</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyRows">
+                            <tr>
+                                <td colspan="4" class="empty-row">
+                                    No consumption recorded yet.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            Made for a smarter, healthier kitchen <span>✦</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
