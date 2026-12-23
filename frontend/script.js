@@ -1,6 +1,5 @@
 
-const API_URL = "http://localhost:5000/api";
-
+const API_URL = "https://smart-grocery-backend-91nt.onrender.com/api";
 // HTML Elements
 const inventoryBody = document.querySelector(".inventory tbody");
 
