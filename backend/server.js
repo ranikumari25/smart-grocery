@@ -1,11 +1,13 @@
 
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 
 const connectDB = require("./config/db");
+const { logGeminiDiagnostics } = require("./config/geminiConfig");
 
 const app = express();
 
@@ -13,24 +15,32 @@ const app = express();
 // CORS CONFIGURATION
 // ===============================
 
+const envOrigins = (process.env.FRONTEND_URL || "")
+    .split(",")
+    .map(origin => origin.trim())
+    .filter(Boolean);
+
 const allowedOrigins = [
     "http://127.0.0.1:5500",
-    "http://localhost:5500"
+    "http://localhost:5500",
+    ...envOrigins
 ];
 
-app.use(cors({
+const localOriginPattern = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
+const corsOptions = {
     origin: function (origin, callback) {
 
-        // Allow requests without origin (e.g. API tools)
+        // Allow requests without origin (e.g. curl, Postman, server-to-server)
         if (!origin) {
             return callback(null, true);
         }
 
-        if (allowedOrigins.includes(origin)) {
+        if (allowedOrigins.includes(origin) || localOriginPattern.test(origin)) {
             return callback(null, origin);
         }
 
-        return callback(new Error("Not allowed by CORS"));
+        return callback(null, false);
     },
 
     credentials: true,
@@ -47,8 +57,12 @@ app.use(cors({
     allowedHeaders: [
         "Content-Type",
         "Authorization"
-    ]
-}));
+    ],
+
+    optionsSuccessStatus: 204
+};
+
+app.use(cors(corsOptions));
 
 // ===============================
 // MIDDLEWARE
@@ -93,6 +107,7 @@ connectDB()
 
         app.listen(PORT, () => {
             console.log(`Server running on port ${PORT}`);
+            logGeminiDiagnostics("startup");
         });
 
     })
